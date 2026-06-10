@@ -1,0 +1,24 @@
+services:
+  mysql:
+    image: mysql:9.7.0
+    container_name: mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: budgeting_db
+      MYSQL_USER: app
+      MYSQL_PASSWORD: 123
+    ports:
+      - "3307:3306"
+    volumes:
+      - transaction_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1"]
+      interval: 15s
+      timeout: 10s
+      retries: 20
+      start_period: 300s
+
+volumes:
+  transaction_mysql_data:
+    driver: local

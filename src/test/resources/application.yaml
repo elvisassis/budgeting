@@ -1,0 +1,45 @@
+spring:
+  application:
+    name: budgeting-project
+  ai:
+    openai:
+      api-key: REMOVED_OPENAI_KEY
+      chat:
+        options:
+          model: gpt-4o-mini
+      audio:
+        speech:
+          options:
+            model: gpt-5.4-mini
+            voice: nova
+            speed: 1.2
+            response-format: mp3
+        transcription:
+          options:
+            model: whisper-1
+            language: pt
+            response-format: text
+
+
+    google:
+      genai:
+        api-key: REMOVED_GCP_KEY
+        chat:
+          options:
+            model: gemini-3.1-flash-lite
+            response-mime-type: text/plain
+            frequency-penalty: 0.0
+            presence-penalty: 0.0
+            temperature: 0.3
+            top-p: 1.0
+            prompt: "Áudio em português brasileiro.\
+                         Áudio contém descrição de gastos financeiros.\
+                         As frases geralmente contén: \
+                         - um valor em reais (numero + 'reais' \
+                         - uma ação (gastei, pagei, comprei \
+                         - um local ou estavelicimento (mercado, farmácia, restaurante, loja, etc)."
+
+
+logging:
+  level:
+    org.springframework.ai: DEBUG

@@ -1,0 +1,1 @@
+package br.com.elvisassis.budgeting.project.domain;import java.util.UUID;public record TransactionID(UUID uuid) {    public TransactionID() {        this(UUID.randomUUID());    }}

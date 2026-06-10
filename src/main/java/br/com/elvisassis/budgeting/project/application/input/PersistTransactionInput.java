@@ -1,0 +1,1 @@
+package br.com.elvisassis.budgeting.project.application.input;import br.com.elvisassis.budgeting.project.domain.Category;public record PersistTransactionInput(    String description,    long amount,    Category category) {}
