@@ -1,0 +1,1 @@
+package br.com.elvisassis.budgeting.project.gemini.controllers;public record TextToSpeechRequest(String text) {}
